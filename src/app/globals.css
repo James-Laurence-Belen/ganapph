@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Teachers:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-green: #4a7c23;
+  --color-dark-green: #2d5016;
+  --color-brown: #8B6914;
+  --color-dark-brown: #5c3d0e;
+  --color-light-brown: #c4a35a;
+  --color-cream: #FFF8DC;
+  --color-parchment: #f5e6c8;
+  --color-gold: #FFD700;
+  --color-sky: #87CEEB;
+
+  --font-pixel: "League Spartan";
+  --font-sans: "Teachers", sans-serif;
+  --font-pixel: "Nunito", sans-serif;
+  --font-sans: "Poppins", system-ui, sans-serif;
+}
+
+body {
+  background-color: #FFF8DC;
+  color: #5c3d0e;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+/* Pixel border utilities */
+.pixel-border {
+  box-shadow: 4px 4px 0px #5c3d0e;
+  border: 2px solid #5c3d0e;
+}
+.pixel-border-sm {
+  box-shadow: 2px 2px 0px #5c3d0e;
+  border: 2px solid #5c3d0e;
+}
+.pixel-border-interactive {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.pixel-border-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #5c3d0e;
+}
+.pixel-border-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #5c3d0e;
+}
+.text-shadow-pixel {
+  text-shadow: 2px 2px 0px rgba(92, 61, 14, 0.5);
+}
+
+.text-ligher-shadow-pixel {
+  text-shadow: 0.5px 0.5px 0px rgba(92, 61, 14, 0.5);
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #f5e6c8; border-left: 2px solid #5c3d0e; }
+::-webkit-scrollbar-thumb { background: #8B6914; border: 2px solid #5c3d0e; }
+::-webkit-scrollbar-thumb:hover { background: #5c3d0e; }

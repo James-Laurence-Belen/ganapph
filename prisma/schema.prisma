@@ -1,0 +1,36 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  events    Event[]
+}
+
+model Event {
+  id            Int      @id @default(autoincrement())
+  organizerName String
+  name          String
+  description   String
+  category      String
+  location      String
+  date          String
+  time          String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  organizerId   Int
+  organizer     User     @relation(fields: [organizerId], references: [id], onDelete: Cascade)
+}
